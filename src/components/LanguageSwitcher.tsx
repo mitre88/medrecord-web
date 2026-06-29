@@ -42,7 +42,7 @@ export function LanguageSwitcher({
     <div ref={ref} className="relative">
       <button
         type="button"
-        aria-label={label}
+        aria-label={`${label} — ${localeShort[locale]}`}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}

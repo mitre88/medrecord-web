@@ -25,7 +25,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
 
           <div>
-            <h4 className="field-label mb-3">{dict.footer.productHeading}</h4>
+            <p className="field-label mb-3">{dict.footer.productHeading}</p>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
@@ -47,7 +47,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
 
           <div>
-            <h4 className="field-label mb-3">{dict.footer.legalHeading}</h4>
+            <p className="field-label mb-3">{dict.footer.legalHeading}</p>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
