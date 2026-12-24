@@ -5,8 +5,8 @@ export const fr: Dictionary = {
   meta: {
     title: "MedRecord — Dossiers cliniques privés, sur votre appareil",
     description:
-      "MedRecord est une application de dossiers médicaux pour les soignants. Les dossiers, consultations et enregistrements restent chiffrés sur votre iPhone. La transcription se fait sur l'appareil. Pas de serveurs, pas de suivi, pas de compte.",
-    ogAlt: "MedRecord — dossiers médicaux chiffrés, sur l'appareil, pour les cliniciens.",
+      "MedRecord gère les dossiers patients, les enregistrements et les transcriptions dans le stockage privé de l’app. Les nouveaux audios sont chiffrés lors de leur sauvegarde. Transcription sur l’appareil, sans compte MedRecord ni serveur de dossiers.",
+    ogAlt: "MedRecord — dossiers cliniques privés, sur l’appareil.",
   },
   nav: {
     features: "Fonctions",
@@ -23,14 +23,14 @@ export const fr: Dictionary = {
     titleAccent: "au dossier",
     titleTail: "et sur votre appareil.",
     subtitle:
-      "MedRecord garde les dossiers patients, les enregistrements de consultation et les transcriptions chiffrés sur votre iPhone. Rien n'est envoyé — car il n'y a aucun serveur où l'envoyer.",
+      "Gérez les dossiers patients, les enregistrements de consultation et les transcriptions dans le stockage privé de votre appareil. Les nouveaux audios sont chiffrés lors de leur sauvegarde et la transcription utilise le moteur de l’appareil.",
     ctaPrimary: "Télécharger sur l'App Store",
     ctaSecondary: "Comment fonctionne la confidentialité",
-    availability: "Nécessite un iPhone sous iOS 26 ou version ultérieure.",
+    availability: "iOS 18 / iPadOS 18 ou version ultérieure. Les fonctions d’IA facultatives nécessitent un appareil compatible.",
   },
   trust: {
     items: [
-      { label: "Chiffrement", value: "AES-256" },
+      { label: "Chiffrement audio", value: "AES-256-GCM" },
       { label: "Transcription", value: "Sur l'appareil" },
       { label: "Nos serveurs", value: "Aucun" },
       { label: "Suivi", value: "Zéro" },
@@ -45,12 +45,12 @@ export const fr: Dictionary = {
       {
         icon: "FolderLock",
         title: "Dossiers patients",
-        body: "Dossiers complets — données démographiques, antécédents, contacts — chiffrés au repos et déverrouillés uniquement avec Face ID.",
+        body: "Antécédents médicaux, données démographiques et coordonnées dans le stockage privé de l’app, avec accès par biométrie ou code de l’appareil.",
       },
       {
         icon: "Mic",
         title: "Enregistrement des consultations",
-        body: "Capturez la visite en haute qualité tout en restant présent avec le patient. L'audio ne quitte jamais le téléphone.",
+        body: "Enregistrez la consultation en restant attentif au patient. Les nouveaux enregistrements utilisent AES-256-GCM lors de leur sauvegarde.",
       },
       {
         icon: "AudioLines",
@@ -60,7 +60,7 @@ export const fr: Dictionary = {
       {
         icon: "FileText",
         title: "Notes SOAP structurées",
-        body: "Transformez une transcription en note structurée (Subjectif / Objectif / Analyse / Plan), générée sur l'appareil.",
+        body: "Créez un brouillon de note SOAP sur l’appareil avec les fonctions Apple Intelligence compatibles lorsqu’elles sont disponibles, puis relisez-le avant utilisation.",
       },
       {
         icon: "CalendarDays",
@@ -84,36 +84,36 @@ export const fr: Dictionary = {
       },
       {
         title: "Transcrivez et structurez",
-        body: "À l'arrêt, l'audio est transcrit sur l'appareil et organisé en une note clinique de travail.",
+        body: "Utilisez la reconnaissance vocale de l’appareil pour transcrire l’audio sauvegardé, puis examinez les outils de rédaction disponibles.",
       },
       {
-        title: "Revoyez, signez, exportez",
-        body: "Affinez la note, verrouillez le dossier et exportez un PDF : chaque octet vit toujours uniquement sur votre appareil.",
+        title: "Relisez et exportez",
+        body: "Relisez le dossier, exportez un PDF lisible et choisissez avec qui le partager.",
       },
     ],
   },
   privacyBlock: {
     eyebrow: "Confidentialité par l'architecture",
-    title: "Les données de vos patients ne quittent jamais l'appareil. Il n'y a nulle part où elles puissent aller.",
-    body: "Nous n'avons pas écrit une politique de confidentialité puis un produit. Nous avons construit un produit qui ne peut pas la trahir. Il n'existe aucun serveur MedRecord : pas de compte, pas de synchronisation cloud, pas d'analyses. Les dossiers, l'audio et les transcriptions sont chiffrés en AES-256 et stockés uniquement sur votre iPhone.",
+    title: "Dossiers locaux. Vous choisissez comment les partager.",
+    body: "MedRecord traite les dossiers dans le stockage privé de l’app. Les nouveaux audios sont chiffrés avec AES-256-GCM lors de leur sauvegarde. Aucun compte MedRecord ni serveur de téléversement de dossiers n’est utilisé. Les sauvegardes système, l’export PDF et la synchronisation du calendrier dépendent de vos choix et réglages.",
     points: [
-      "Tous les dossiers, audios et transcriptions chiffrés en AES-256-GCM au repos.",
-      "La transcription vocale s'effectue entièrement sur l'appareil — l'audio n'est jamais envoyé à un tiers.",
-      "Pas d'analyses, pas de traceurs, aucun SDK tiers collectant des données.",
-      "Pas de compte ni de cloud : rien à pirater, à réquisitionner ou à vendre.",
+      "Les nouveaux enregistrements utilisent AES-256-GCM lors de leur sauvegarde ; les dossiers utilisent le stockage privé de l’app.",
+      "La transcription nécessite la reconnaissance sur l’appareil et ne bascule pas vers un moteur distant.",
+      "L’app n’intègre aucun SDK publicitaire ou d’analyse.",
+      "L’export PDF et les comptes de calendrier peuvent partager des informations avec les destinations que vous choisissez.",
     ],
-    cardLabel: "Données quittant l'appareil",
-    cardValue: "0 octet",
-    cardNote: "Mesuré, pas promis.",
+    cardLabel: "Compte MedRecord",
+    cardValue: "Aucun",
+    cardNote: "L’accès utilise l’authentification de l’appareil.",
   },
   finalCta: {
     title: "Gardez le dossier. Gardez la confiance.",
     body: "MedRecord vous offre un flux de consultation plus rapide sans demander à vos patients de faire confiance à un serveur qu'ils ne voient pas.",
     button: "Télécharger sur l'App Store",
-    note: "iPhone · iOS 26+ · Français, English, Español et plus.",
+    note: "iOS 18+ / iPadOS 18+ · Français, English, Español et plus. La disponibilité de l’IA varie.",
   },
   footer: {
-    tagline: "Dossiers cliniques chiffrés, sur l'appareil, pour le cabinet moderne.",
+    tagline: "Dossiers cliniques privés, sur l’appareil, pour le cabinet moderne.",
     productHeading: "Produit",
     legalHeading: "Légal",
     links: {
@@ -129,142 +129,158 @@ export const fr: Dictionary = {
     badge: "Confidentiel par conception",
     title: "Politique de confidentialité",
     updatedLabel: "Dernière mise à jour",
-    updatedDate: LAST_UPDATED_FR,
-    lede: "MedRecord a été conçu autour d'une seule conviction : le dossier médical le plus privé est celui qui ne quitte jamais l'appareil du médecin. Cette politique décrit — avec précision et sans détour — ce que l'application fait et ne fait pas des données.",
+    updatedDate: "11 novembre 2026",
+    lede: "Cette politique explique comment l’app MedRecord traite les informations cliniques enregistrées sur votre appareil et quels choix permettent de les partager ailleurs.",
     sections: [
       {
         heading: "La version courte",
         paras: [
-          "Nous ne collectons aucune donnée personnelle. Nous n'avons ni serveurs, ni système de comptes, ni analyses. Tout ce que vous saisissez — dossiers patients, enregistrements audio et transcriptions — est chiffré et stocké uniquement sur votre iPhone. Ni nous ni personne d'autre ne pouvons le voir.",
-        ],
+          "MedRecord traite les dossiers patients, les enregistrements de consultation et les transcriptions dans le stockage privé de l’app. Nous n’exploitons ni serveur de dossiers médicaux ni système de comptes MedRecord, et n’utilisons aucun SDK publicitaire ou d’analyse collectant vos données cliniques."
+        ]
       },
       {
         heading: "Données que nous collectons",
         paras: [
-          "Aucune. MedRecord ne transmet vos données ni à nous ni à un tiers, car il n'existe aucun serveur MedRecord pour les recevoir. Nous ne détenons aucune copie de vos dossiers patients.",
-        ],
+          "L’app ne téléverse pas de dossiers, d’enregistrements ou de transcriptions vers le développeur ou un fournisseur d’IA. Le partage choisi par l’utilisateur, la synchronisation du calendrier et les sauvegardes système sont décrits séparément ci-dessous."
+        ]
       },
       {
         heading: "Données stockées sur votre appareil",
-        paras: ["Les informations que vous créez restent sur l'appareil où vous les créez :"],
+        paras: [
+          "Le stockage privé de l’app peut contenir :"
+        ],
         bullets: [
           "Dossiers patients — noms, données démographiques, antécédents médicaux, coordonnées et photos de profil facultatives.",
           "Enregistrements audio des consultations.",
           "Transcriptions et notes cliniques qui en découlent.",
-          "Rendez-vous que vous planifiez via l'application.",
-        ],
+          "Rendez-vous que vous planifiez via l'application."
+        ]
       },
       {
         heading: "Comment vos données sont protégées",
         paras: [
-          "Toutes les données sensibles sont chiffrées au repos en AES-256-GCM (Apple CryptoKit). La clé de chiffrement est générée au premier lancement, stockée dans le Trousseau (Keychain) de l'appareil, liée à ce seul appareil, et ne le quitte jamais sous une forme lisible.",
-          "L'accès à l'application peut être protégé par Face ID, Touch ID ou Optic ID, et l'application se verrouille automatiquement après une période d'inactivité.",
-        ],
+          "Les champs des dossiers sont enregistrés dans le stockage privé de l’app. Les nouveaux enregistrements audio sont également chiffrés avec AES-256-GCM au moyen d’Apple CryptoKit lors de leur sauvegarde. La clé audio est conservée dans le Trousseau et reste liée à cet appareil.",
+          "L’accès à l’app utilise la biométrie disponible ou le code de l’appareil. L’app masque également son contenu lorsqu’elle est inactive et permet le verrouillage automatique."
+        ]
       },
       {
         heading: "Microphone et reconnaissance vocale",
         paras: [
-          "MedRecord demande l'accès au microphone uniquement pour enregistrer les consultations, et l'accès à la reconnaissance vocale uniquement pour les transcrire. La transcription est configurée pour s'exécuter sur l'appareil (la reconnaissance sur l'appareil est requise) ; l'audio enregistré n'est pas envoyé aux serveurs d'Apple ni à un autre tiers pour traitement. Si la reconnaissance sur l'appareil n'est pas disponible, la transcription n'est tout simplement pas réalisée, sans repli sur un service réseau.",
-        ],
+          "Le microphone sert à enregistrer les consultations et la reconnaissance vocale à les transcrire. La reconnaissance doit s’exécuter sur l’appareil. Si elle est indisponible, l’app indique que la transcription est indisponible au lieu d’envoyer l’audio à un service distant.",
+          "Les fonctions de texte facultatives d’Apple Intelligence utilisent Foundation Models sur l’appareil lorsqu’elles sont prises en charge. Leur disponibilité dépend de l’appareil, du système, de la langue et des modèles installés."
+        ]
       },
       {
         heading: "Autres autorisations",
         paras: [
-          "L'application peut également demander les autorisations suivantes, chacune utilisée uniquement dans le but indiqué et jamais pour transmettre des données hors de l'appareil :",
+          "Les autorisations servent à la fonction que vous choisissez :"
         ],
         bullets: [
-          "Calendrier — pour créer et gérer des événements de rendez-vous dans le calendrier de votre appareil.",
-          "Photothèque — pour joindre une photo de profil facultative à un dossier patient.",
-          "Face ID / Touch ID — pour vous authentifier et déverrouiller l'application.",
-        ],
+          "Calendrier : pour créer et gérer des rendez-vous dans le calendrier système. Le compte choisi peut synchroniser les événements selon ses réglages.",
+          "Photos : pour joindre au dossier une photo que vous choisissez.",
+          "Authentification de l’appareil : pour déverrouiller l’app avec la biométrie disponible ou le code de l’appareil."
+        ]
       },
       {
         heading: "Tiers",
         paras: [
-          "Il n'y en a aucun. MedRecord ne comporte aucune publicité, aucune analyse, aucun rapport de plantage, et aucun SDK tiers collectant des données. Rien n'est partagé, car rien n'est envoyé.",
-        ],
+          "L’app MedRecord n’intègre aucun SDK publicitaire, d’analyse ou de collecte de données tiers. Les services système et les destinations de partage que vous choisissez ont leurs propres réglages et pratiques de confidentialité."
+        ]
+      },
+      {
+        heading: "Partage et synchronisation du calendrier",
+        paras: [
+          "Lorsque vous choisissez d’exporter un PDF, la feuille de partage système transmet le fichier sélectionné au destinataire ou au service que vous choisissez. Le compte de calendrier choisi peut synchroniser les événements. Ces actions peuvent transmettre des informations hors de l’appareil ; elles ne donnent pas au développeur de MedRecord une copie du dossier."
+        ]
+      },
+      {
+        heading: "Sauvegardes système et changement d’appareil",
+        paras: [
+          "Selon vos réglages iOS, les sauvegardes système peuvent inclure des données locales de l’app. MedRecord marque les enregistrements pour les exclure des sauvegardes et garde leur clé audio liée à cet appareil. Un export PDF est un document lisible, pas une sauvegarde complète permettant de restaurer la base de données ou les enregistrements audio."
+        ]
       },
       {
         heading: "Suivi",
         paras: [
-          "MedRecord ne vous suit pas à travers les applications ou les sites web, et n'utilise pas l'identifiant publicitaire de l'appareil. Il n'y a ni profilage ni données liées à votre identité sur un quelconque serveur.",
-        ],
+          "L’app MedRecord ne vous suit pas entre les apps ou les sites web et n’utilise pas l’identifiant publicitaire. Elle ne crée pas de profil clinique sur un serveur et ne téléverse pas vos dossiers vers le développeur."
+        ]
       },
       {
         heading: "Confidentialité des enfants",
         paras: [
-          "MedRecord est un outil professionnel destiné aux professionnels de santé et n'est pas destiné aux enfants. Comme nous ne collectons aucune donnée, aucune n'est collectée de qui que ce soit.",
-        ],
+          "MedRecord est un outil professionnel destiné aux professionnels de santé et n'est pas destiné aux enfants. Comme nous ne collectons aucune donnée, aucune n'est collectée de qui que ce soit."
+        ]
       },
       {
         heading: "Votre responsabilité de clinicien",
         paras: [
-          "Comme les données patients vivent sur votre appareil, leur protection est partagée entre le chiffrement de l'application et votre propre hygiène numérique : utilisez un code d'accès et un verrouillage biométrique, gardez iOS à jour, et utilisez la fonction d'export de façon responsable lors du partage de dossiers. Vous restez le responsable du traitement des informations de vos patients selon la réglementation qui vous est applicable.",
-        ],
+          "Utilisez un code d’accès, maintenez le système à jour, obtenez les consentements nécessaires à l’enregistrement et choisissez soigneusement les destinataires des exports et les comptes de calendrier. Vous restez responsable du traitement des données patients conformément aux exigences de votre pratique."
+        ]
       },
       {
         heading: "Vos droits et la suppression des données",
         paras: [
-          "Comme nous ne recevons jamais vos données, nous n'avons rien à supprimer en votre nom. Vous pouvez supprimer n'importe quel dossier dans l'application, et la suppression de l'application efface toutes ses données locales. Pour toute question de confidentialité, contactez-nous à l'adresse ci-dessous.",
-        ],
+          "Dans MedRecord 1.2, vous pouvez supprimer les dossiers sauvegardés et leurs enregistrements sauvegardés associés dans l’app. Si un fichier audio ne peut pas être supprimé, l’app signale le nettoyage en attente et permet de le réessayer. Le développeur ne peut pas effacer les copies que vous avez partagées ailleurs.",
+          "Supprimer l’app et ses données supprime son conteneur local. Les documents exportés, les événements du calendrier système et les sauvegardes doivent être gérés séparément dans leurs destinations ou réglages respectifs."
+        ]
       },
       {
         heading: "Modifications de cette politique",
         paras: [
-          "Si nous mettons à jour cette politique, nous réviserons la date en haut de cette page et publierons la nouvelle version ici avant son entrée en vigueur.",
-        ],
+          "Si nous mettons à jour cette politique, nous réviserons la date en haut de cette page et publierons la nouvelle version ici avant son entrée en vigueur."
+        ]
       },
       {
         heading: "Contact",
         paras: [
-          `Pour toute demande de confidentialité, écrivez à ${CONTACT_EMAIL}. Nous répondons aux demandes de confidentialité sous 48 heures.`,
-        ],
-      },
+          `Pour toute question de confidentialité, écrivez à ${CONTACT_EMAIL}.`
+        ]
+      }
     ],
-    contactEmail: CONTACT_EMAIL,
+    contactEmail: CONTACT_EMAIL
   },
   supportPage: {
     badge: "Nous itérons vite et nous écoutons",
     title: "Assistance",
     lede: "Une vraie personne lit chaque message. Dites-nous ce qui ne va pas, ce qui manque ou ce que vous aimeriez voir.",
     contactHeading: "Nous contacter",
-    contactBody:
-      "Écrivez-nous et nous répondrons sous 48 heures. Merci d'indiquer le modèle de votre appareil et la version d'iOS : cela nous aide à reproduire rapidement tout problème.",
+    contactBody: "Indiquez par e-mail le modèle de votre appareil, la version du système et le problème rencontré, sans inclure d’informations permettant d’identifier un patient.",
     contactEmail: CONTACT_EMAIL,
-    responseNote: "Délai de réponse habituel : moins de 48 heures.",
+    responseNote: "Assistance par e-mail.",
     faqHeading: "Questions fréquentes",
     faqs: [
       {
         q: "Où sont stockées les données de mes patients ?",
-        a: "Uniquement sur votre iPhone, chiffrées en AES-256. MedRecord n'a aucun serveur et n'envoie jamais vos données : il n'existe donc aucune copie cloud nulle part.",
+        a: "Dans le stockage privé de l’app sur votre appareil. Les nouveaux enregistrements audio sont chiffrés avec AES-256-GCM lors de leur sauvegarde. MedRecord ne téléverse pas vos dossiers vers un serveur du développeur. Les sauvegardes système et les exports ou synchronisations de calendrier que vous choisissez sont distincts."
       },
       {
         q: "La transcription envoie-t-elle mes enregistrements dans le cloud ?",
-        a: "Non. La parole est transcrite sur l'appareil avec le moteur de reconnaissance sur l'appareil d'Apple. L'audio ne quitte jamais votre téléphone.",
+        a: "Aucun service de reconnaissance distant ne prend le relais. La transcription nécessite un moteur disponible sur l’appareil ; l’app indique lorsqu’il est indisponible. Les fonctions de texte facultatives d’Apple Intelligence s’exécutent également sur l’appareil lorsqu’elles sont prises en charge."
       },
       {
         q: "Qu'arrive-t-il à mes données si je supprime l'application ?",
-        a: "Toutes les données locales sont supprimées avec l'application. Comme rien n'est stocké sur un serveur, supprimer l'application supprime tout. Exportez d'abord les dossiers que vous souhaitez conserver.",
+        a: "Supprimer l’app et ses données supprime son conteneur local. Les fichiers exportés, les événements copiés dans le calendrier système et les sauvegardes sont gérés séparément. Exportez d’abord les dossiers lisibles que vous souhaitez conserver."
       },
       {
         q: "Puis-je transférer mes dossiers vers un nouvel iPhone ?",
-        a: "Utilisez l'export PDF pour transporter des dossiers individuels d'un appareil à l'autre. Comme il n'y a pas de synchronisation cloud, les dossiers ne se transfèrent pas automatiquement : c'est intentionnel, afin de garder les données sur un seul appareil de confiance.",
+        a: "Un export PDF permet de transporter un dossier lisible vers un autre appareil. Il ne constitue pas une sauvegarde complète importable de la base de données ou de l’audio. L’app ne fournit pas sa propre synchronisation cloud ; les sauvegardes système peuvent inclure certaines données, tandis que les enregistrements sont marqués pour exclusion et leur clé reste liée à l’appareil."
       },
       {
         q: "Pourquoi l'application a-t-elle besoin du microphone et de la reconnaissance vocale ?",
-        a: "Le microphone sert à enregistrer les consultations et la reconnaissance vocale à les transcrire sur l'appareil. Les deux ne sont utilisés qu'à cette fin.",
+        a: "Le microphone enregistre les consultations. La reconnaissance vocale transcrit l’audio sur l’appareil, avec autorisation et un moteur local disponible. Ces autorisations servent à ces fonctions."
       },
       {
         q: "MedRecord convient-il à un usage clinique réglementé ?",
-        a: "MedRecord chiffre les données au repos et les conserve sur votre appareil. Vous restez le responsable du traitement et de la conformité à la réglementation applicable à votre pratique. Contactez-nous pour toute question de conformité précise.",
-      },
+        a: "MedRecord est un outil de documentation. Vous restez responsable du consentement, de la gestion des dossiers et des exigences professionnelles et de confidentialité de votre pratique. Relisez et vérifiez tout texte assisté par IA avant de l’intégrer dans un dossier clinique."
+      }
     ],
     requirementsHeading: "Configuration requise",
     requirements: [
-      "iPhone sous iOS 26 ou version ultérieure.",
-      "Face ID, Touch ID ou un code d'accès pour le verrouillage de l'application.",
-      "Microphone et reconnaissance vocale sur l'appareil pour la transcription.",
-    ],
+      "iPhone sous iOS 18 ou version ultérieure, ou iPad sous iPadOS 18 ou version ultérieure.",
+      "Un code d’appareil et, facultativement, une biométrie configurée pour authentifier l’accès à l’app.",
+      "Une autorisation de microphone et un moteur de reconnaissance vocale disponible sur l’appareil pour la transcription.",
+      "Un appareil compatible, un système et une langue pris en charge, ainsi que des modèles Apple Intelligence disponibles pour les fonctions de texte facultatives."
+    ]
   },
   termsPage: {
     badge: "Langage clair",
