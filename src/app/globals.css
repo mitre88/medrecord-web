@@ -15,6 +15,7 @@
   --clinical-green-deep: #0a3a34;
   /* Ochre / terracotta stamp — accent */
   --stamp-ochre: #c8682b;
+  --stamp-text: #984719;
   --stamp-ochre-light: #e0834a;
   /* Bone paper — background + surface */
   --paper-bg: #f1f0e9;
@@ -30,6 +31,7 @@
   --clinical-green: #5fd0be;
   --clinical-green-deep: #3fb0a0;
   --stamp-ochre: #e8945a;
+  --stamp-text: var(--stamp-ochre);
   --stamp-ochre-light: #f0ae7e;
   --paper-bg: #0e1310;
   --paper-surface: #18211e;
@@ -71,12 +73,15 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv01";
-  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.text-ochre {
+  color: var(--stamp-text);
 }
 
 /* Selection takes the ochre stamp */
 ::selection {
-  background: var(--stamp-ochre);
+  background: var(--stamp-text);
   color: var(--paper-bg);
 }
 
@@ -85,6 +90,12 @@ body {
   outline: 2px solid var(--clinical-green);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Keep outlines inside rounded, overflow-clipped disclosure panels. */
+summary:focus-visible,
+header [aria-expanded] + div a:focus-visible {
+  outline-offset: -4px;
 }
 
 /* The millimeter-paper grid — drawn as a CSS background, mirrors ClinicalGrid */
@@ -105,6 +116,10 @@ body {
   color: var(--ink-secondary);
 }
 
+dt.field-label {
+  letter-spacing: 0.07em;
+}
+
 /* Mono stamp / record number */
 .stamp-mono {
   font-family: var(--font-mono);
@@ -118,8 +133,21 @@ body {
   background: color-mix(in srgb, var(--clinical-green) 60%, transparent);
 }
 
-/* Respect reduced motion globally */
+/* Keyboard focus must be visible even before the viewport observer fires. */
+[data-reveal]:focus-within {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Override Framer's initial inline styles before hydration and on preference changes. */
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {

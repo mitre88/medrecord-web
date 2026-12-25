@@ -22,30 +22,42 @@ export function LanguageSwitcher({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
     document.addEventListener("mousedown", onClick);
-    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("mousedown", onClick);
-      document.removeEventListener("keydown", onKey);
     };
   }, []);
 
   return (
-    <div ref={ref} className="relative">
+    <div
+      ref={ref}
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
       <button
+        ref={trigger}
         type="button"
         aria-label={`${label} — ${localeShort[locale]}`}
-        aria-haspopup="menu"
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={(event) => {
+          // Safari doesn't focus buttons on pointer clicks. Keep Escape and Tab local.
+          event.currentTarget.focus();
+          setOpen((v) => !v);
+        }}
         className="flex h-9 items-center gap-1.5 rounded-lg border border-hairline px-2.5 text-ink-soft transition-colors hover:border-green hover:text-green"
       >
         <Globe className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.8} />
@@ -54,7 +66,6 @@ export function LanguageSwitcher({
 
       {open && (
         <div
-          role="menu"
           className="absolute right-0 top-11 z-50 w-44 overflow-hidden rounded-xl border border-hairline bg-surface shadow-[0_18px_50px_-20px_rgba(14,77,69,0.5)]"
         >
           {locales.map((l) => {
@@ -62,7 +73,8 @@ export function LanguageSwitcher({
             return (
               <Link
                 key={l}
-                role="menuitem"
+                lang={l}
+                aria-current={active ? "page" : undefined}
                 href={localizedPath(l, page)}
                 onClick={() => setOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-2.5 text-sm transition-colors hover:bg-paper ${

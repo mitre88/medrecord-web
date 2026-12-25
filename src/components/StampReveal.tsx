@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
@@ -19,36 +19,16 @@ export function StampReveal({
   className?: string;
   as?: "div" | "section" | "li" | "span";
 }) {
-  const reduce = useReducedMotion();
   const MotionTag = motion[as] as typeof motion.div;
-
-  const variants: Variants = reduce
-    ? {
-        hidden: { opacity: 0 },
-        show: { opacity: 1, transition: { duration: 0.3 } },
-      }
-    : {
-        hidden: { opacity: 0, scale: 1.14, filter: "blur(7px)" },
-        show: {
-          opacity: 1,
-          scale: 1,
-          filter: "blur(0px)",
-          transition: {
-            type: "spring",
-            stiffness: 220,
-            damping: 24,
-            delay,
-          },
-        },
-      };
 
   return (
     <MotionTag
+      data-reveal=""
       className={className}
-      variants={variants}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-12% 0px" }}
+      initial={{ opacity: 0, scale: 1.14, filter: "blur(7px)" }}
+      whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+      transition={{ type: "spring", stiffness: 220, damping: 24, delay }}
+      viewport={{ once: true, margin: "32px 0px" }}
     >
       {children}
     </MotionTag>
@@ -67,14 +47,14 @@ export function FadeUp({
   className?: string;
   as?: "div" | "section" | "li" | "span";
 }) {
-  const reduce = useReducedMotion();
   const MotionTag = motion[as] as typeof motion.div;
   return (
     <MotionTag
+      data-reveal=""
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-      whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "32px 0px" }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}

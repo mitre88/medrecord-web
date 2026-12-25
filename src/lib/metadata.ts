@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import type { Locale } from "@/i18n/config";
 import { localizedPath } from "@/i18n/config";
 import { getDictionary } from "@/content";
+import { SITE_NAME } from "@/lib/site";
+
+export const sharedOpenGraph = {
+  type: "website",
+  siteName: SITE_NAME,
+  images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE_NAME }],
+} satisfies Metadata["openGraph"];
 
 type PageKey = "home" | "privacy" | "support" | "terms";
 
@@ -38,6 +45,7 @@ export function buildMetadata(locale: Locale, page: PageKey): Metadata {
       },
     },
     openGraph: {
+      ...sharedOpenGraph,
       title: titles[page],
       description: dict.meta.description,
       url: canonical,

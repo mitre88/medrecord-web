@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Newsreader, Spline_Sans_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SITE_URL } from "@/lib/site";
+import { sharedOpenGraph } from "@/lib/metadata";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -35,12 +36,10 @@ export const metadata: Metadata = {
     apple: [{ url: "/icon.svg" }],
   },
   openGraph: {
-    type: "website",
-    siteName: "MedRecord",
+    ...sharedOpenGraph,
     title: "MedRecord — Private clinical records, kept on your device",
     description:
       "Encrypted, on-device medical records for clinicians. No servers, no tracking, no account.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "MedRecord" }],
   },
   twitter: {
     card: "summary_large_image",

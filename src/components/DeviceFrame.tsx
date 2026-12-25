@@ -19,7 +19,7 @@ export function DeviceFrame({
 }) {
   return (
     <div
-      className={`relative ${className}`}
+      className={`relative max-w-full ${className}`}
       style={{ width }}
     >
       <div

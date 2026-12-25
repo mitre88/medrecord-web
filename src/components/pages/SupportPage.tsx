@@ -41,7 +41,7 @@ export function SupportPage({ locale, dict }: { locale: Locale; dict: Dictionary
           <FadeUp>
             <div className="overflow-hidden rounded-2xl border border-hairline bg-surface">
               <div className="grid gap-px bg-hairline sm:grid-cols-[1.4fr_1fr]">
-                <div className="bg-surface p-7">
+                <div className="bg-surface p-5 sm:p-7">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-green/25 bg-green/8 text-green">
                     <Mail className="h-5 w-5" strokeWidth={1.7} />
                   </div>
@@ -59,7 +59,7 @@ export function SupportPage({ locale, dict }: { locale: Locale; dict: Dictionary
                     {s.contactEmail}
                   </a>
                 </div>
-                <div className="flex flex-col justify-center gap-3 bg-surface p-7">
+                <div className="flex flex-col justify-center gap-3 bg-surface p-5 sm:p-7">
                   <div className="flex items-center gap-2.5 text-ink-soft">
                     <Clock className="h-4 w-4 text-green" strokeWidth={1.8} />
                     <span className="text-sm">{s.responseNote}</span>
@@ -87,7 +87,7 @@ export function SupportPage({ locale, dict }: { locale: Locale; dict: Dictionary
                       <span className="font-serif text-lg font-medium tracking-[-0.01em] text-ink">
                         {f.q}
                       </span>
-                      <span className="stamp-mono shrink-0 text-xl text-ochre transition-transform duration-300 group-open:rotate-45">
+                      <span aria-hidden className="stamp-mono shrink-0 text-xl text-ochre transition-transform duration-300 group-open:rotate-45">
                         +
                       </span>
                     </summary>
