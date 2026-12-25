@@ -50,7 +50,7 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
               </FadeUp>
 
               <FadeUp delay={0.1}>
-                <h1 className="mt-3 font-serif text-[2.7rem] font-semibold leading-[1.04] tracking-[-0.02em] text-ink sm:text-6xl">
+                <h1 className="mt-3 font-serif text-[min(12.5vw,2.7rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-ink sm:text-6xl">
                   {dict.hero.titleLead}{" "}
                   <span className="relative whitespace-nowrap text-green">
                     {dict.hero.titleAccent}
@@ -100,10 +100,10 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
 
               {/* Trust strip */}
               <FadeUp delay={0.4}>
-                <dl className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-4">
+                <dl className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                   {dict.trust.items.map((it) => (
-                    <div key={it.label} className="bg-paper px-4 py-3.5">
-                      <dt className="field-label">{it.label}</dt>
+                    <div key={it.label} className="bg-paper px-2 py-3.5">
+                      <dt className="field-label wrap-anywhere">{it.label}</dt>
                       <dd className="stamp-mono mt-1 text-lg font-medium text-green">
                         {it.value}
                       </dd>
@@ -134,11 +134,12 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
                     dark={S.patientDark}
                     alt="MedRecord patient record screen"
                     width={290}
+                    className="max-w-[calc(100vw-2.5rem)]"
                     priority
                   />
                 </div>
                 {/* ochre seal */}
-                <div className="stamp-mono absolute -bottom-3 right-2 z-20 grid h-16 w-16 rotate-[-10deg] place-items-center rounded-full border-2 border-ochre text-center text-[0.6rem] font-semibold uppercase leading-tight text-ochre">
+                <div className="stamp-mono absolute -bottom-3 right-2 z-20 grid h-16 w-16 rotate-[-10deg] place-items-center rounded-full border-2 border-ochre bg-paper text-center text-[0.6rem] font-semibold uppercase leading-tight text-ochre">
                   iOS 26
                   <br />
                   ready
