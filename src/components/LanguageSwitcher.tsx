@@ -53,7 +53,11 @@ export function LanguageSwitcher({
         type="button"
         aria-label={`${label} — ${localeShort[locale]}`}
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={(event) => {
+          // Safari doesn't focus buttons on pointer clicks. Keep Escape and Tab local.
+          event.currentTarget.focus();
+          setOpen((v) => !v);
+        }}
         className="flex h-9 items-center gap-1.5 rounded-lg border border-hairline px-2.5 text-ink-soft transition-colors hover:border-green hover:text-green"
       >
         <Globe className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.8} />
